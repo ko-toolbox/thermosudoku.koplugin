@@ -159,6 +159,12 @@ function ThermoSudoku:saveState()
     self:_requestFlush()
 end
 
+-- Entry point for plugins that launch others by a method name (SimpleUI's
+-- custom Quick Actions): see game-common plugin_base.lua PluginBase:launch.
+function ThermoSudoku:launch()
+    self:showGame()
+end
+
 function ThermoSudoku:showGame()
     if self.screen then return end
     self._session_start = os.time()
